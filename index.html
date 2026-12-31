@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<style>:root{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}@media (prefers-color-scheme:dark){:root{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}}</style><!-- 삼성 인터넷 등의 강제 다크 모드가 색을 뒤집지 않게: 이미 어두운 화면이라고 알림(대표 12-27) -->
+<title>이순신 키우기 2: 임진전선 — 1~3장 시험판</title>
+<meta name="claude:search" content="임진왜란을 배경으로 한 도트 쿼터뷰 사냥 게임의 1~3장 시험판. 이순신과 부대가 저절로 싸우고, 장비와 병법을 키워 주막에서 장수를 모아 늑대 우두머리와 산군, 백상아리를 잡는다. 폰과 PC 모두 됨. 방치형 RPG, idle RPG, pixel art.">
+<meta name="robots" content="noindex">
+<style>#ftcut{z-index:1000;color:#f0e6cc;text-align:center;opacity:0;pointer-events:none;background:#000;flex-direction:column;justify-content:center;align-items:center;gap:10px;font-family:Hahmlet Variable,serif;display:flex;position:fixed;inset:0}#ftcut.on{opacity:1;pointer-events:auto}#ftcut.fd{transition:opacity .6s}#ftcut b{word-break:keep-all;text-wrap:balance;padding:0 14px;font-size:clamp(24px,7vmin,44px);font-weight:700;line-height:1.3}#ftcut span{color:#b8ab90;font-size:clamp(14px,3.8vmin,24px);line-height:1.5}</style>
+<style>html,body{background:#0d1a26;margin:0}#app{visibility:hidden}#bootL{z-index:999;color:#e8dcc0;text-align:center;background:#0d1a26;place-content:center;gap:14px;font:600 16px Hahmlet Variable,serif;display:grid;position:fixed;inset:0}#bootL i{height:6px;display:block}#bootL>i{background:#24384a;width:180px}#bootL i i{background:#c84030;width:0}#bootL small{opacity:.75;font-size:13px}</style>
+  <script type="module" crossorigin src="./vmyb6km53/boot.js"></script>
+</head>
+<body>
+<div id="bootL"><span>전선을 펼치는 중</span><i><i></i></i><small>0%</small></div>
+<div id="ftcut"><b></b><span></span></div>
+<script>/* 첫 체험판 → 1장(ui/ftcut.ts): 새로고침하는 동안에도 같은 까만 화면과 글이 그대로 — 배율이 걸리는 body 밖에 둠 */(function(){var e=document.getElementById('ftcut');document.documentElement.appendChild(e);try{var t=JSON.parse(sessionStorage.getItem('yss2-ftcut')||'null');if(t){e.children[0].textContent=t[0];e.children[1].textContent=t[1];e.className='on'}}catch(x){}})()</script>
+<div class="app" id="app">
+  <div class="res" id="res"></div>
+  <div class="stage" id="stage">
+    <canvas id="cv" aria-label="쿼터뷰 전투 장면"></canvas>
+    <canvas id="proBg" class="probg" aria-hidden="true"></canvas>
+    <div class="flash" id="flash"></div>
+    <div class="tl"><span class="chip" id="stL"></span><span class="chip" id="stK"></span><span class="psw" id="psw" aria-label="볼 부대"></span><div class="dmm" id="dmm" hidden></div><span class="goal" id="goal"></span><span class="qtr" id="qtr"></span></div>
+    <div class="tr"><button type="button" id="spd">▶ ×1</button></div>
+    <button type="button" class="goB" id="goB">⚔ 출전</button>
+    <div class="tgt" id="tgt" aria-live="off"><canvas id="tgtF" width="26" height="26"></canvas><span id="tgtN"></span><canvas id="tgtI" width="11" height="11"></canvas><b id="tgtL"></b><i><s id="tgtB"></s></i><small id="tgtH"></small></div>
+    <button type="button" class="tgB" id="tgB" aria-label="집중 공격 대상 바꾸기 — 누를 때마다 다음으로 가까운 적"><svg class="tgI" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M5 2h6v1H5zM5 13h6v1H5zM2 5h1v6H2zM13 5h1v6h-1zM3 4h1v1H3zM4 3h1v1H4zM11 3h1v1h-1zM12 4h1v1h-1zM3 11h1v1H3zM4 12h1v1H4zM11 12h1v1h-1zM12 11h1v1h-1zM7 0h2v4H7zM7 12h2v4H7zM0 7h4v2H0zM12 7h4v2h-4zM7 7h2v2H7z"/></svg><small id="tgN">자동</small></button>
+    <div class="pty" id="pty"></div>
+    <div class="hub" id="hub" role="dialog" aria-label="모닥불 진영"><div class="hubIn"><canvas id="hubC" width="320" height="180"></canvas><div id="hubS"></div><div class="hubSay" id="hubSay" aria-live="polite"></div></div><button type="button" class="btn pri hubGo" id="hubGo">출진</button></div>
+    <div class="join" id="join" role="dialog" aria-live="polite"><i class="jray"></i><div class="jc"><small>장수 합류</small><div class="jp"><canvas id="joinP" width="40" height="40"></canvas></div><b id="joinN"></b><span id="joinT"></span><em id="joinK"></em><p id="joinD"></p><small id="joinO"></small><div class="jb"><button type="button" class="btn sm" data-jgo>장수 창</button><button type="button" class="btn sm pri">닫기</button></div></div></div>
+    <div class="feed" id="feed"></div>
+    <div class="ban" id="ban" role="status"><div class="bp"><canvas id="banP" width="28" height="28" aria-hidden="true"></canvas><div><b id="banT"></b><small id="banS"></small></div></div></div>
+    <div class="dlgD"></div>
+    <div class="dlg" id="dlg" role="dialog" aria-live="polite"><canvas id="talk" aria-hidden="true"></canvas><div><b id="dlgN"></b><p id="dlgT"></p></div><small>눌러서 넘기기</small></div>
+    <div class="lbox" id="lbox"><i></i><i></i></div>
+    <div class="scard" id="scard" role="dialog" aria-live="polite"><small id="scC"></small><b id="scT"></b><p id="scS"></p><p class="scg" id="scG"></p><p class="scp" id="scP"></p></div>
+    <button type="button" class="skipB" id="skipB">건너뛰기 ▶▶</button>
+    <span class="goA" id="goA" aria-hidden="true"><i></i>구출</span>
+    <button type="button" class="popB" id="popB" aria-label="수상한 그림자"><canvas width="48" height="48"></canvas><b>거기 누구냐!</b><i></i></button>
+    <div class="rpick" id="rpick"><b id="rpQ"></b><button type="button" data-rp="0"></button><button type="button" data-rp="1"></button><i id="rpT"></i></div>
+    <div class="cue" id="cue"><b id="cueN"></b><span id="cueT"></span></div>
+    <div class="dead" id="dead">쓰러졌습니다 — 곧 다시 일어납니다</div>
+    <div class="fade" id="fade"></div>
+    <div class="area" id="area" aria-live="polite"></div>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist">
+    <div class="nvP" id="nvP"><button type="button" class="nvH" id="nvH"><i class="ni"></i><span id="nvHt">진영으로 돌아가기</span></button>
+      <div><button type="button" data-fk="smith" hidden><i class="ni"></i>대장간<s></s></button><button type="button" data-fk="shop" hidden><i class="ni"></i>상점<s></s></button><button type="button" data-fk="tav" hidden><i class="ni"></i>주막<s></s></button><button type="button" data-fk="wh" hidden><i class="ni"></i>창고<s></s></button><button type="button" data-fk="lib" hidden><i class="ni"></i>서고<s></s></button></div>
+      <div><button type="button" role="tab" data-tab="shop" aria-selected="false"><i class="ni"></i>의뢰<s></s></button><button type="button" role="tab" data-tab="loot" aria-selected="false"><i class="ni"></i>전리품<s></s></button><button type="button" role="tab" data-tab="dex" aria-selected="false"><i class="ni"></i>도감<s></s></button><button type="button" role="tab" data-tab="info" aria-selected="false"><i class="ni"></i>능력<s></s></button><button type="button" role="tab" data-tab="set" aria-selected="false"><i class="ni"></i>설정<s></s></button><button type="button" role="tab" data-tab="mg" aria-selected="false" hidden><i class="ni"></i>무과<s></s></button><button type="button" role="tab" data-tab="hw" aria-selected="false" hidden><i class="ni"></i>훈련원<s></s></button><button type="button" data-fk="yard" hidden><i class="ni"></i>조선소<s></s></button></div></div>
+    <div class="nvR"><button type="button" role="tab" data-tab="stage" aria-selected="false"><i class="ni"></i>지도<s></s></button><button type="button" role="tab" data-tab="gens" aria-selected="true"><i class="ni"></i>장수<s></s></button><button type="button" role="tab" data-tab="gear" aria-selected="false"><i class="ni"></i>장비<s></s></button><button type="button" role="tab" data-tab="bag" aria-selected="false"><i class="ni"></i>가방<s></s></button><button type="button" class="nvM" id="nvM" aria-expanded="false"><i class="ni"></i><span id="nvMt">메뉴</span><s></s></button></div>
+  </nav>
+  <div class="nvX" id="nvX"></div>
+  <aside class="sheet" id="sheet" aria-label="메뉴 창">
+    <div class="shh" id="shh"><button type="button" class="shg" id="shG" aria-label="창 크게·작게"><i></i></button><b id="shT"></b><span id="shSt"></span><span id="shHb"></span><button type="button" class="shq" id="shQ" aria-label="이 탭 도움말">?</button><button type="button" class="shx" id="shX" aria-label="창 닫기">✕</button></div>
+    <div class="shb" id="shb">
+      <section class="panel" id="panel"></section>
+      <footer class="note"><b>이순신 키우기 2: 임진전선</b> · 1~3장 시험판이에요. 진행은 서버에 저장돼요. <button type="button" id="reset" class="lnk">처음부터</button></footer>
+    </div>
+  </aside>
+</div>
+<link href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/hahmlet@5.3.1/index.css" rel="stylesheet">
+</body>
+</html>
